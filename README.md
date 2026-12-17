@@ -3,6 +3,9 @@
 Landing, help and privacy pages for the Kishenya iPhone app (repo `Mykoriak/expense-tracker`).
 App Store Connect links here: Support/Marketing URL `https://kishenya.mykoriak.com/`,
 Privacy Policy URL `https://kishenya.mykoriak.com/privacy/`.
+`terms/` is the Terms of Use the Android app links from its paywall (on iOS the
+paywall links Apple's standard EULA), and `delete/` is the account deletion page
+Google Play asks for (Play Console → App content → Data deletion).
 
 Plain static files: no JavaScript, no build step. Inter is self-hosted in `fonts/`
 (SIL OFL 1.1), so the pages call no third party. Colors follow the app's design system.
