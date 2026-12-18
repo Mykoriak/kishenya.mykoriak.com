@@ -61,7 +61,7 @@
     <main class="wrap legal">
       <p class="eyebrow">Kishenya</p>
       <h1>Privacy policy</h1>
-      <p class="legal__date">Effective 17 December 2026</p>
+      <p class="legal__date">Effective 18 December 2026</p>
 
 
       <div class="legal__callout">
@@ -77,12 +77,13 @@
         <li>Backup files you export. They go only where you save them, for example iCloud Drive or Google Drive.</li>
         <li>Your voice. Speech is turned into text on your phone by iOS or Android, and Kishenya never uploads audio.</li>
       </ul>
-      <p>If you use iCloud Backup, iOS may include the app’s data in your device backup. On Android, Android’s backup may copy the app’s data to your Google account so it comes back on a new phone; your sign-in is never part of it. Apple and Google handle those backups under their own privacy policies.</p>
+      <p id="backups">If you use iCloud Backup, iOS may include the app’s data in your device backup. On Android, Android’s backup may copy the app’s data to your Google account so it comes back on a new phone, or when you install the app again; your sign-in is never part of it. Apple and Google keep those backups under their own privacy policies. I can’t see or delete them, and neither deleting the app nor deleting your account removes them: manage them in your phone’s backup settings or your Apple or Google account. The same goes for backup files you exported.</p>
 
       <h2>When data leaves your phone</h2>
 
       <h3 id="account">An account (optional)</h3>
       <p>You only need an account for AI parsing and for Kishenya Pro. You can sign in with email and password, Google, or Apple. I store your email address, your name if Google or Apple passes it, an account ID, and which sign-in method you used. Passwords are stored only as a secure hash by the sign-in service. With Sign in with Apple you can hide your real email address.</p>
+      <p>In versions of the app that offer Kishenya Pro, the app also gives your account ID to <strong>RevenueCat</strong> as soon as you sign in, even if you never buy Pro, so that a purchase made later belongs to your account and not to one phone. Until you buy or restore a purchase, RevenueCat gets only that ID and the technical details listed under <a href="#pro">Kishenya Pro</a>, no purchase details.</p>
 
       <h3 id="ai">AI parsing</h3>
       <p>Kishenya first tries to understand a phrase on your phone. Only when it can’t, only if you are signed in, and only after you allow it, the app sends this to my server:</p>
@@ -98,9 +99,9 @@
       <p>Kishenya Pro is a monthly or yearly subscription that adds cloud sync and a higher AI limit. You buy it through Apple’s App Store with your Apple ID, or through Google Play with your Google account. Apple or Google handles the payment, and I never see your card or payment details.</p>
       <p>The purchase is linked to your Kishenya account. The app uses <strong>RevenueCat</strong> to check purchases with Apple or Google and to tell my server about them. RevenueCat receives:</p>
       <ul>
-        <li>your account ID (a random ID, not your email or name),</li>
-        <li>the store’s purchase details: which plan, the transaction ID, the purchase, renewal and expiry dates, the price and currency, and the store country,</li>
-        <li>technical details such as the app and iOS or Android version and the device’s language.</li>
+        <li>your account ID (a random ID, not your email or name), whenever you are signed in, whether or not you buy Pro (see <a href="#account">An account</a>),</li>
+        <li>technical details such as the app and iOS or Android version and the device’s language, whenever the app talks to it,</li>
+        <li>only when you buy or restore Pro: the store’s purchase details, that is which plan, the transaction ID, the purchase, renewal and expiry dates, the price and currency, and the store country.</li>
       </ul>
       <p>If you open the Pro screen before signing in, the app loads the prices under a random ID that RevenueCat links to your account once you sign in. My server keeps your current plan, its status (for example active, in a billing grace period or expired), its expiry date, whether it renews, and the transaction ID, so that sync turns on and off with the subscription.</p>
       <p>To cancel, use your Apple ID’s subscription settings or Google Play’s (Settings in the app → account card → Manage subscription). Deleting your Kishenya account doesn’t cancel the subscription.</p>
@@ -115,7 +116,7 @@
         <li>a screenshot, if you attach one,</li>
         <li>diagnostics, which you can read in the form before sending: app version and build, iOS or Android version, device model, app language, base currency, database version, a random ID for this installation, your account ID if you are signed in, and the app’s recent warnings and errors.</li>
       </ul>
-      <p>A bug report never contains your entries, notes, amounts, balances, or account or category names. The report is stored on my server, and a copy is sent to my private <strong>Telegram</strong> chat through a bot so I see it quickly. To stop abuse, the server stores a keyed hash of your network address with the report, never the address itself.</p>
+      <p>A bug report never contains your entries, notes, amounts, balances, or account or category names. The report is stored on my server, and a copy is sent to my private <strong>Telegram</strong> chat through a bot so I see it quickly. The Telegram copy has your message, the email address you added, the diagnostics and the screenshot, but never your account ID: it only says whether you were signed in. To stop abuse, the server stores a keyed hash of your network address with the report, never the address itself.</p>
 
       <h3 id="other">Exchange rates and app updates</h3>
       <p>The app downloads official exchange rates from the National Bank of Ukraine (bank.gov.ua). When it starts, it also asks Expo’s update service whether a newer version of the app’s code is available. Both requests carry only technical details (such as the app and iOS or Android version and, for updates, a random installation ID) and your network address, like any request on the internet. No personal data from the app is sent.</p>
@@ -129,7 +130,7 @@
           <tbody>
             <tr><td>Supabase</td><td>accounts and sign-in, the server for AI parsing and bug reports, cloud sync storage</td><td>London, United Kingdom</td></tr>
             <tr><td>OpenAI</td><td>AI parsing of phrases</td><td>United States</td></tr>
-            <tr><td>RevenueCat</td><td>checking Kishenya Pro purchases with Apple and Google</td><td>United States</td></tr>
+            <tr><td>RevenueCat</td><td>linking Kishenya Pro purchases to your account and checking them with Apple and Google</td><td>United States</td></tr>
             <tr><td>Apple, Google</td><td>payment for Kishenya Pro, through the App Store or Google Play</td><td>see their policies</td></tr>
             <tr><td>Telegram</td><td>delivering bug reports to me</td><td>see Telegram’s policy</td></tr>
             <tr><td>Google, Apple</td><td>sign-in, if you choose them</td><td>see their policies</td></tr>
@@ -153,14 +154,14 @@
       <h2>How long data is kept</h2>
       <ul>
         <li>Account, synced data, AI request counts and subscription status: until you delete your account.</li>
-        <li>RevenueCat’s purchase record: until I delete it there. It is linked only to the random account ID. Email me and I’ll delete it, also after you delete your account.</li>
-        <li>Bug reports and screenshots: until the problem is handled, and no longer than 12 months.</li>
+        <li>Your record at RevenueCat (your account ID and any purchase details): until you delete your account, which deletes it at RevenueCat too. Apple and Google keep their own record of a purchase under their policies.</li>
+        <li>Bug reports and screenshots, on my server and their copies in Telegram: until the problem is handled, and no longer than 12 months. Deleting your account removes your account ID from the reports on my server; the Telegram copies never had it. Ask me by email to delete your reports sooner.</li>
         <li>Phrases sent for AI parsing: not stored by me. OpenAI: see above.</li>
       </ul>
 
       <h2 id="delete">Deleting your data</h2>
-      <p><strong>On your phone:</strong> deleting the app deletes all its data. Export a backup first if you want to keep it.</p>
-      <p><strong>Your account:</strong> in Settings, tap <strong>Delete account</strong> in the account card at the top. This deletes your account and everything stored with it on my server right away: synced data, AI request counts, subscription status, and the account ID on your bug reports (the reports themselves stay, without it). If you signed in with Apple, Apple asks you to confirm, and the app revokes Kishenya’s access to your Apple ID; on Android, delete such an account on an iPhone or by email, because only Apple’s sheet on an iPhone can revoke that access. The data on your phone stays; delete the app to remove it. Deleting needs an internet connection. It doesn’t cancel a Kishenya Pro subscription: cancel that in your Apple ID’s or Google Play’s subscription settings.</p>
+      <p><strong>On your phone:</strong> deleting the app deletes all its data on the phone. Export a backup first if you want to keep it. Copies outside the app are yours to delete: <a href="#backups">phone backups</a> (iCloud Backup, Android’s backup to your Google account, which can put the data back if you install the app again) and backup files you exported.</p>
+      <p><strong>Your account:</strong> in Settings, tap <strong>Delete account</strong> in the account card at the top. This deletes your account and everything stored with it on my server right away: synced data, AI request counts, subscription status, and the account ID on your bug reports (the reports themselves stay, without it, until they’re deleted as above). It also deletes your record at RevenueCat. If you signed in with Apple, Apple asks you to confirm, and the app revokes Kishenya’s access to your Apple ID; on Android, delete such an account on an iPhone or by email, because only Apple’s sheet on an iPhone can revoke that access. The data on your phone stays; delete the app to remove it. Deleting needs an internet connection. It doesn’t cancel a Kishenya Pro subscription: cancel that in your Apple ID’s or Google Play’s subscription settings.</p>
       <p>You can also email <a href="mailto:kishenyasupport@gmail.com?subject=Kishenya%3A%20delete%20my%20account">kishenyasupport@gmail.com</a> from the address you signed in with, and I’ll delete your account within 30 days. Step by step: <a href="../delete/">Delete your account</a>.</p>
 
       <h2>Your rights</h2>
